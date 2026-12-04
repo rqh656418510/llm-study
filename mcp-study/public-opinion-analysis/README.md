@@ -2,13 +2,18 @@
 
 ## 项目配置
 
+- 替换为你自己的账号信息
+
 ```text
+# 大模型配置：DeepSeek 的 OpenAI 兼容接口地址、模型名称和 API Key
 BASE_URL="https://api.deepseek.com"
 MODEL=deepseek-flash
 DASHSCOPE_API_KEY="你的 DeepSeek API Key"
 
+# Serper API Key，用于搜索 Google 新闻
 SERPER_API_KEY="你的 Serper API Key"
 
+# 发件邮箱 SMTP 配置（比如使用网易 163 邮箱）
 SMTP_SERVER=smtp.163.com
 SMTP_PORT=465
 EMAIL_USER="你的 163 邮箱账号"
@@ -20,14 +25,17 @@ EMAIL_PASS="你的 163 邮箱授权码"
 - 安装依赖
  
 ```bash
+# 安装包管理器
 pip install uv
 
+# 安装项目依赖
 uv sync
 ```
 
 - 运行项目
 
 ```bash
+# 只需要执行 client.py 就可以运行整个 MCP 项目
 python client.py
 ```
 
