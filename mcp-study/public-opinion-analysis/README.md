@@ -1,5 +1,11 @@
 # MCP 舆情分析项目
 
+本项目旨在构建一个本地智能舆情分析系统，通过自然语言处理与多工具协作，实现用户查询意图的自动理解、新闻检索、情绪分析、结构化输出与邮件推送。
+
+## 项目介绍
+
+- [手动开发自己的 MCP 项目](http://www.techgrow.cn/posts/6c04834c.html)
+
 ## 项目配置
 
 - 替换为你自己的账号信息
@@ -38,7 +44,3 @@ uv sync
 # 只需要执行 client.py 就可以运行整个 MCP 项目
 python client.py
 ```
-
-## 项目介绍
-
-- [手动开发自己的 MCP 项目](http://www.techgrow.cn/posts/6c04834c.html)
