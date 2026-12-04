@@ -41,6 +41,15 @@ uv sync
 - 运行项目
 
 ```bash
+# 激活项目虚拟环境（PowerShell）
+.\.venv\Scripts\Activate.ps1
+
 # 只需要执行 client.py 就可以运行整个 MCP 项目
 python client.py
+```
+
+也可以不激活虚拟环境，直接使用：
+
+```bash
+uv run python client.py
 ```

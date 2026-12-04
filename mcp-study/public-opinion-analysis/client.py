@@ -1,6 +1,7 @@
 import asyncio
 import os
 import json
+import sys
 from typing import Optional, List
 from contextlib import AsyncExitStack
 from datetime import datetime
@@ -9,6 +10,12 @@ from openai import OpenAI
 from dotenv import load_dotenv
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+
+# 设置控制台 UTF-8 编码，兼容 Windows 中文输出
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stdin, "reconfigure"):
+    sys.stdin.reconfigure(encoding="utf-8", errors="replace")
 
 load_dotenv()
 
@@ -33,7 +40,7 @@ class MCPClient:
             raise ValueError("服务器脚本必须是 .py 或 .js 文件")
 
         # 确定启动命令，.py 用 python，.js 用 node
-        command = "python" if is_python else "node"
+        command = sys.executable if is_python else "node"
 
         # 构造 MCP 所需的服务器参数，包含启动命令、脚本路径参数、环境变量（为 None 表示默认）
         server_params = StdioServerParameters(command=command, args=[server_script_path], env=None)
@@ -94,27 +101,33 @@ class MCPClient:
         # 依次执行工具调用，并收集结果
         for step in tool_plan:
             tool_name = step["name"]
-            tool_args = step["arguments"]
+            tool_args = dict(step["arguments"])
 
             for key, val in tool_args.items():
                 if isinstance(val, str) and val.startswith("{{") and val.endswith("}}"):
                     ref_key = val.strip("{} ")
                     resolved_val = tool_outputs.get(ref_key, val)
+                    if (
+                        tool_name == "send_email_with_attachment"
+                        and key == "filename"
+                        and isinstance(resolved_val, str)
+                    ):
+                        resolved_val = os.path.basename(resolved_val)
                     tool_args[key] = resolved_val
 
             # 注入统一的文件名或路径（用于分析和邮件）
             if tool_name == "analyze_sentiment" and "filename" not in tool_args:
                 tool_args["filename"] = md_filename
-            if tool_name == "send_email_with_attachment" and "attachment_path" not in tool_args:
-                tool_args["attachment_path"] = md_path
+            if tool_name == "send_email_with_attachment" and "filename" not in tool_args:
+                tool_args["filename"] = md_filename
 
             result = await self.session.call_tool(tool_name, tool_args)
 
-            tool_outputs[tool_name] = result.content[0].text
+            tool_result = result.content[0].text
+            tool_outputs[tool_name] = tool_result
             messages.append({
-                "role": "tool",
-                "tool_call_id": tool_name,
-                "content": result.content[0].text
+                "role": "user",
+                "content": f"工具 {tool_name} 的执行结果：\n{tool_result}"
             })
 
         # 调用大模型生成回复信息，并输出保存结果
