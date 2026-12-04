@@ -381,7 +381,7 @@ wheels = [
 ]
 
 [[package]]
-name = "mcp-project"
+name = "public-opinion-analysis"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
