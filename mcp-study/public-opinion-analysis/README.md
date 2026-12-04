@@ -30,3 +30,7 @@ uv sync
 ```bash
 python client.py
 ```
+
+## 项目介绍
+
+- [手动开发自己的 MCP 项目](http://www.techgrow.cn/posts/6c04834c.html)
