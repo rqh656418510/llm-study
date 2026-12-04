@@ -236,7 +236,7 @@ class MCPClient:
 
 
 async def main():
-    server_script_path = "E:\\Agent_Workspace\\llm-study\\mcp-study\\public-opinion-analysis\\server.py"
+    server_script_path = os.path.join(os.path.dirname(__file__), "server.py")
     client = MCPClient()
     try:
         await client.connect_to_server(server_script_path)
