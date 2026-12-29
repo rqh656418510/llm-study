@@ -8,13 +8,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/ai")
 public class ChatDeepSeekController {
 
     @Autowired
     private OpenAiChatModel chatModel;
 
-    @GetMapping("/generate")
+    @GetMapping("/ai/generate")
     public String generate(@RequestParam(name = "message", defaultValue = "hello") String message) {
         String response = this.chatModel.call(message);
         System.out.println("Response: " + response);

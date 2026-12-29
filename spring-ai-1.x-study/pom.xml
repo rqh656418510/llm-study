@@ -11,6 +11,7 @@
 
     <modules>
         <module>spring-ai-lesson-1</module>
+        <module>spring-ai-lesson-2</module>
     </modules>
 
     <properties>
