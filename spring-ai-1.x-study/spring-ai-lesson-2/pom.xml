@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>spring-ai-lesson-2</artifactId>
-    <description>Spring AI 聊天模型</description>
+    <description>Spring AI 聊天模型使用</description>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
