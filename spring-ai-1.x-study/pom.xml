@@ -14,6 +14,7 @@
         <module>spring-ai-lesson-2</module>
         <module>spring-ai-lesson-3</module>
         <module>spring-ai-lesson-4</module>
+        <module>spring-ai-lesson-5</module>
     </modules>
 
     <properties>
