@@ -13,6 +13,7 @@
         <module>spring-ai-lesson-1</module>
         <module>spring-ai-lesson-2</module>
         <module>spring-ai-lesson-3</module>
+        <module>spring-ai-lesson-4</module>
     </modules>
 
     <properties>
