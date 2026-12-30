@@ -18,7 +18,7 @@ public class ChatDeepSeekController {
 
     public ChatDeepSeekController(ChatClient.Builder chatClientBuilder) {
         this.dashScopeChatClient = chatClientBuilder.defaultSystem(DEFAULT_PROMPT)
-                // 实现 Chat Memory 的 Advisor，在使用 Chat Memory 时，需要指定会话 ID，以便 Spring AI 处理上下文
+                // 实现 Chat Memory 的 Advisor；本示例使用默认会话，实际业务中应指定会话 ID 区分用户上下文
                 .defaultAdvisors(new MessageChatMemoryAdvisor(new InMemoryChatMemory()))
                 // 实现 Logger 的 Advisor
                 .defaultAdvisors(new SimpleLoggerAdvisor())

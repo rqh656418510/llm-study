@@ -5,3 +5,4 @@
 - `spring-ai-lesson-3`：Spring AI 函数调用使用
 - `spring-ai-lesson-4`：Spring AI 调用 Ollama API
 - `spring-ai-lesson-5`：Spring AI Alibaba 使用 - DashScope 原生模式
+- `spring-ai-lesson-6`：Spring AI 图像模型、语音模型的使用
