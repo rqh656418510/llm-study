@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>spring-ai-lesson-3</artifactId>
-    <description>Spring AI 函数调用</description>
+    <description>Spring AI 函数调用使用</description>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
