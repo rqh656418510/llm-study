@@ -1,0 +1,14 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: spring-ai-application-3
+  ai:
+    openai:
+      api-key: ${DEEPSEEK_API_KEY}            # 请替换为真实的 DeepSeek API Key（建议使用外部环境变量注入）
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-flash               # DeepSeek 的模型名称
+          temperature: 0.7                    # 控制生成文本的多样性
