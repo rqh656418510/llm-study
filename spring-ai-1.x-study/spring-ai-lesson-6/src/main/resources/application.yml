@@ -3,12 +3,7 @@ server:
 
 spring:
   application:
-    name: spring-ai-application-6
+    name: spring-ai-application-5
   ai:
-    openai:
-      api-key: ${DEEPSEEK_API_KEY}            # 请替换为真实的 DeepSeek API Key（建议使用外部环境变量注入）
-      base-url: https://api.deepseek.com
-      chat:
-        options:
-          model: deepseek-flash               # DeepSeek 的模型名称
-          temperature: 0.7                    # 控制生成文本的多样性
+    dashscope:
+      api-key: ${API_KEY}          # 请替换为真实的阿里云百炼平台 API Key（建议使用外部环境变量注入），默认使用 qwen-plus 模型
