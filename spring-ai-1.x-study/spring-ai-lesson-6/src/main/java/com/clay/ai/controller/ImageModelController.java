@@ -23,7 +23,7 @@ public class ImageModelController {
     private DashScopeImageModel imageModel;
 
     @GetMapping("/ai/image")
-    public void getImageabli(@RequestParam(name = "msg", defaultValue = "生成一直小猫") String msg, HttpServletResponse res) {
+    public void getImageabli(@RequestParam(name = "msg", defaultValue = "生成一只小猫") String msg, HttpServletResponse res) {
         ImageResponse response = imageModel.call(new ImagePrompt(msg, DashScopeImageOptions.builder()
                 // 生成图形的模型
                 .withModel(DashScopeImageApi.DEFAULT_IMAGE_MODEL)
