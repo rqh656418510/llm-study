@@ -22,7 +22,7 @@ public class ChatDeepSeekController {
                 .defaultAdvisors(new MessageChatMemoryAdvisor(new InMemoryChatMemory()))
                 // 实现 Logger 的 Advisor
                 .defaultAdvisors(new SimpleLoggerAdvisor())
-                // 设置 ChatClient 中 ChatModel 的 Options 参数
+                // 设置 ChatClient 中 ChatModel 的 Options 参数，默认使用 qwen-plus 模型
                 .defaultOptions(DashScopeChatOptions.builder().withTopP(0.7).build()).build();
     }
 

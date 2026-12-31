@@ -6,4 +6,4 @@ spring:
     name: spring-ai-application-5
   ai:
     dashscope:
-      api-key: ${API_KEY}          # 请替换为真实的阿里云百炼平台 API Key（建议使用外部环境变量注入），默认使用 qwen-plus 模型
+      api-key: ${API_KEY}          # 请替换为真实的阿里云百炼平台 API Key（建议使用外部环境变量注入）
