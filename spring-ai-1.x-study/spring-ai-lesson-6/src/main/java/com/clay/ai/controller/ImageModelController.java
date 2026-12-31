@@ -38,12 +38,18 @@ public class ImageModelController {
         String imageUrl = response.getResult().getOutput().getUrl();
 
         try {
-            // 使用输出流在浏览器输出图片
+            // 获取远程图片输入流
             URL url = URI.create(imageUrl).toURL();
-            InputStream in = url.openStream();
-            res.setHeader("Content-Type", MediaType.IMAGE_PNG_VALUE);
-            res.getOutputStream().write(in.readAllBytes());
-            res.getOutputStream().flush();
+
+            try (InputStream in = url.openStream()) {
+                // 设置响应类型
+                res.setContentType(MediaType.IMAGE_PNG_VALUE);
+
+                // 将图片数据写入 HTTP 响应
+                in.transferTo(res.getOutputStream());
+
+                res.flushBuffer();
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
