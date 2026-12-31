@@ -25,7 +25,7 @@ public class ImageModelController {
     @GetMapping("/ai/image")
     public void getImageabli(@RequestParam(name = "msg", defaultValue = "生成一只小猫") String msg, HttpServletResponse res) {
         ImageResponse response = imageModel.call(new ImagePrompt(msg, DashScopeImageOptions.builder()
-                // 生成图形的模型
+                // 使用的图像生成模型
                 .withModel(DashScopeImageApi.DEFAULT_IMAGE_MODEL)
                 // 生成的图像数量，必须介于 1 和 10 之间。
                 .withN(1)
