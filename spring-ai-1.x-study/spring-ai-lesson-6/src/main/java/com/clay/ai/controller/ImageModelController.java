@@ -16,6 +16,9 @@ import java.io.InputStream;
 import java.net.URI;
 import java.net.URL;
 
+/**
+ * Spring AI Alibaba 图像模型使用
+ */
 @RestController
 public class ImageModelController {
 

@@ -13,6 +13,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
+/**
+ * Spring AI Alibaba 语音合成模型使用
+ */
 @RestController
 public class SpeechModelController {
 
